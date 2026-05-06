@@ -1,0 +1,851 @@
+/* ============================================================
+   CHARLIE BROWN JR. — style.css
+   Cores: vermelho #CC0000 · preto #0A0A0A · branco #F5F5F5
+   Fontes: Bebas Neue (títulos) · Barlow Condensed (ui) · Barlow (corpo)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;700&display=swap');
+
+/* ── VARIÁVEIS ── */
+:root {
+  --red:      #CC0000;
+  --dark-red: #8B0000;
+  --black:    #0A0A0A;
+  --dark:     #111111;
+  --card:     #181818;
+  --white:    #F5F5F5;
+  --gray:     #aaaaaa;
+}
+
+/* ── RESET ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--black);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ── FUNDO ESTRELADO (CSS puro) ── */
+.stars-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at top, #1a0000 0%, var(--black) 70%);
+}
+
+.stars-bg::before,
+.stars-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.stars-bg::before {
+  background-image:
+    radial-gradient(1px 1px at  8% 12%, rgba(255,255,255,.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 20%  5%, rgba(255,255,255,.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 20%, rgba(255,255,255,.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50%  3%, rgba(255,255,255,.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 63% 16%, rgba(255,255,255,.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 78%  8%, rgba(255,255,255,.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 92% 22%, rgba(255,255,255,.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 14% 35%, rgba(255,255,255,.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 48%, rgba(255,255,255,.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 46% 40%, rgba(255,255,255,.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 55%, rgba(255,255,255,.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 74% 42%, rgba(255,255,255,.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 88% 60%, rgba(255,255,255,.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at  5% 68%, rgba(255,255,255,.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 22% 75%, rgba(255,255,255,.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 82%, rgba(255,255,255,.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 70%, rgba(255,255,255,.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 88%, rgba(255,255,255,.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 78%, rgba(255,255,255,.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 97% 90%, rgba(255,255,255,.3) 0%, transparent 100%),
+    radial-gradient(2px 2px at  3% 92%, rgba(204,0,0,.6)    0%, transparent 100%),
+    radial-gradient(2px 2px at 96% 15%, rgba(204,0,0,.5)    0%, transparent 100%),
+    radial-gradient(2px 2px at 48% 97%, rgba(204,0,0,.4)    0%, transparent 100%),
+    radial-gradient(1px 1px at 17% 55%, rgba(255,255,255,.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 82% 35%, rgba(255,255,255,.4) 0%, transparent 100%);
+}
+
+.stars-bg::after {
+  background-image:
+    radial-gradient(1px 1px at 11% 28%, rgba(255,255,255,.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 43% 62%, rgba(255,255,255,.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 67% 31%, rgba(255,255,255,.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 88%, rgba(255,255,255,.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 72%, rgba(255,255,255,.5) 0%, transparent 100%),
+    radial-gradient(2px 2px at 58% 18%, rgba(204,0,0,.35)   0%, transparent 100%);
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0%   { opacity: 0.5; }
+  100% { opacity: 1;   }
+}
+
+/* ── NAVEGAÇÃO ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10, 10, 10, .93);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  height: 62px;
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.7rem;
+  color: var(--red);
+  letter-spacing: 4px;
+  text-decoration: none;
+  transition: opacity .2s;
+}
+.nav-logo:hover { opacity: .75; }
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: .9rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gray);
+  text-decoration: none;
+  transition: color .2s;
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--red);
+  transition: width .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--red);
+}
+
+.nav-links a.active::after,
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ── CONTAINER ── */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── SECTION BASE ── */
+section {
+  position: relative;
+  z-index: 1;
+  padding: 5rem 2rem;
+}
+
+.section-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .8rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: .5rem;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  letter-spacing: 3px;
+  line-height: 1;
+  margin-bottom: 2.5rem;
+}
+
+.section-dark { background: var(--dark); }
+
+.divider {
+  width: 60px;
+  height: 3px;
+  background: var(--red);
+  margin: 1.5rem 0;
+}
+
+.divider-center {
+  margin: 1.5rem auto;
+}
+
+/* ── PLACEHOLDERS DE IMAGEM ── */
+.img-placeholder {
+  width: 100%;
+  background: var(--card);
+  border: 2px dashed #2e2e2e;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  color: #3a3a3a;
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 2px;
+  font-size: .8rem;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+}
+.img-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(204,0,0,.06) 0%, transparent 60%);
+}
+.img-placeholder svg { opacity: .2; }
+
+.img-wide   { aspect-ratio: 16/6; }
+.img-square { aspect-ratio: 1/1; }
+.img-tall   { aspect-ratio: 3/4; }
+.img-card   { aspect-ratio: 4/3; }
+
+/* ── ÍCONE SVG GENÉRICO ── */
+.icon-person {
+  display: block;
+}
+
+/* ── HERO — INDEX ── */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 7rem 2rem 5rem;
+}
+
+.hero-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .85rem;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 1rem;
+  animation: fadeDown .8s ease both;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4.5rem, 13vw, 10rem);
+  line-height: .88;
+  letter-spacing: 5px;
+  color: var(--white);
+  animation: fadeDown .9s .1s ease both;
+}
+.hero-title span { color: var(--red); }
+
+.hero-divider {
+  width: 80px;
+  height: 3px;
+  background: var(--red);
+  margin: 2rem auto;
+  animation: fadeDown .9s .2s ease both;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--gray);
+  max-width: 560px;
+  line-height: 1.8;
+  animation: fadeDown .9s .3s ease both;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 3rem;
+  animation: fadeDown .9s .4s ease both;
+}
+
+.stat { text-align: center; }
+
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem;
+  color: var(--red);
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .78rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: .3rem;
+}
+
+/* ── HISTORY GRID ── */
+.history-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.history-text p {
+  color: var(--gray);
+  line-height: 1.9;
+  margin-bottom: 1rem;
+}
+.history-text strong { color: var(--white); }
+
+/* ── SONG CARDS ── */
+.songs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.5rem;
+}
+
+.song-card {
+  background: var(--card);
+  border-left: 4px solid var(--red);
+  padding: 1.5rem;
+  border-radius: 0 6px 6px 0;
+  transition: transform .25s, border-color .25s;
+}
+.song-card:hover {
+  transform: translateX(7px);
+  border-color: var(--dark-red);
+}
+
+.song-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem;
+  color: #1f1f1f;
+  line-height: 1;
+}
+
+.song-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: .3rem 0 .6rem;
+}
+
+.song-meaning {
+  font-size: .9rem;
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+/* ── NAME ORIGIN ── */
+.origin-box {
+  background: var(--card);
+  border: 1px solid #242424;
+  border-top: 4px solid var(--red);
+  padding: 2.5rem;
+  border-radius: 0 0 8px 8px;
+  max-width: 740px;
+  margin: 2rem auto 0;
+  text-align: center;
+}
+.origin-box p { color: var(--gray); line-height: 1.9; }
+.origin-box em {
+  color: var(--red);
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* ── MEMBER CARDS ── */
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.member-card {
+  background: var(--card);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #222;
+  transition: transform .3s, border-color .3s;
+}
+.member-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--red);
+}
+
+.member-img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  background: #131313;
+  border-bottom: 3px solid var(--red);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  color: #333;
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 2px;
+  font-size: .8rem;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+}
+.member-img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at top, rgba(204,0,0,.1) 0%, transparent 70%);
+}
+.member-img svg { opacity: .2; }
+
+.member-info { padding: 1.5rem; }
+
+.member-role {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .78rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: .3rem;
+}
+
+.member-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.9rem;
+  letter-spacing: 2px;
+  margin-bottom: .8rem;
+}
+
+.member-bio {
+  font-size: .9rem;
+  color: var(--gray);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.member-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.tag {
+  background: #0f0f0f;
+  border: 1px solid #2a2a2a;
+  padding: .25rem .75rem;
+  border-radius: 2px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+/* ── INSTRUMENTS ── */
+.instr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.instr-card {
+  background: var(--card);
+  padding: 1.8rem 1.5rem;
+  border-radius: 6px;
+  text-align: center;
+  border-top: 3px solid var(--red);
+  transition: transform .25s;
+}
+.instr-card:hover { transform: translateY(-4px); }
+
+.instr-icon { font-size: 2.2rem; margin-bottom: .6rem; }
+
+.instr-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+}
+
+.instr-person {
+  font-size: .85rem;
+  color: var(--gray);
+  margin-top: .4rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 1px;
+}
+
+/* ── TIMELINE ── */
+.timeline {
+  position: relative;
+  margin-top: 2rem;
+  padding-left: 12px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--red), transparent);
+}
+
+.tl-item {
+  padding-left: 52px;
+  position: relative;
+  margin-bottom: 2.2rem;
+}
+
+.tl-dot {
+  position: absolute;
+  left: 12px;
+  top: 5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--black);
+  border: 2px solid var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tl-dot::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--red);
+  border-radius: 50%;
+}
+
+.tl-year {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  color: var(--red);
+  letter-spacing: 2px;
+}
+
+.tl-desc {
+  color: var(--gray);
+  font-size: .9rem;
+  line-height: 1.7;
+}
+.tl-desc strong { color: var(--white); }
+
+/* ── CHORÃO HERO ── */
+.chorao-hero {
+  position: relative;
+  z-index: 1;
+  padding: 6rem 2rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.hero-born {
+  color: var(--gray);
+  font-size: .95rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.9;
+}
+.hero-born strong { color: var(--white); }
+
+.hero-desc {
+  color: var(--gray);
+  line-height: 1.9;
+  margin-bottom: 1.5rem;
+}
+.hero-desc strong { color: var(--white); }
+
+/* ── QUOTE ── */
+.quote-block {
+  border-left: 4px solid var(--red);
+  padding: 1.1rem 1.5rem;
+  background: #0f0f0f;
+  border-radius: 0 6px 6px 0;
+  margin: 1.5rem 0;
+}
+
+.quote-text {
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--white);
+  line-height: 1.7;
+}
+
+.quote-author {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .78rem;
+  letter-spacing: 3px;
+  color: var(--red);
+  margin-top: .5rem;
+  text-transform: uppercase;
+}
+
+/* ── LEGACY CARDS ── */
+.legacy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.legacy-card {
+  background: var(--card);
+  border-radius: 8px;
+  padding: 1.8rem 1.5rem;
+  border-top: 3px solid var(--red);
+  transition: transform .3s;
+}
+.legacy-card:hover { transform: translateY(-5px); }
+
+.legacy-icon { font-size: 2rem; margin-bottom: .8rem; }
+
+.legacy-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: .6rem;
+}
+
+.legacy-text {
+  font-size: .9rem;
+  color: var(--gray);
+  line-height: 1.8;
+}
+
+/* ── TRIBUTE CARDS ── */
+.tributes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.tribute-card {
+  background: var(--card);
+  border-radius: 8px;
+  padding: 1.5rem;
+  border: 1px solid #242424;
+  transition: border-color .25s, transform .25s;
+}
+.tribute-card:hover {
+  border-color: var(--red);
+  transform: translateY(-4px);
+}
+
+.tribute-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem;
+  color: #1f1f1f;
+  line-height: 1;
+}
+
+.tribute-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  color: var(--white);
+  margin: .3rem 0 .6rem;
+}
+
+.tribute-text {
+  color: var(--gray);
+  font-size: .88rem;
+  line-height: 1.7;
+}
+
+/* ── MEMORIAL ── */
+.memorial {
+  background: linear-gradient(135deg, #1a0000, var(--black));
+  border: 1px solid var(--dark-red);
+  border-radius: 8px;
+  padding: 3.5rem 2rem;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.memorial-date {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .85rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 1rem;
+}
+
+.memorial-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.2rem;
+  letter-spacing: 5px;
+}
+
+.memorial-text {
+  color: var(--gray);
+  max-width: 520px;
+  margin: 1rem auto 0;
+  line-height: 1.9;
+}
+
+/* ── PAGE HEADER GENÉRICO ── */
+.page-header {
+  position: relative;
+  z-index: 1;
+  padding: 8rem 2rem 4rem;
+  text-align: center;
+}
+
+.page-header .eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .85rem;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: .8rem;
+  animation: fadeDown .8s ease both;
+}
+
+.page-header h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  letter-spacing: 5px;
+  line-height: .9;
+  animation: fadeDown .9s .1s ease both;
+}
+
+.page-header p {
+  color: var(--gray);
+  max-width: 540px;
+  margin: 1.5rem auto 0;
+  line-height: 1.8;
+  animation: fadeDown .9s .2s ease both;
+}
+
+/* ── ANIMAÇÕES (CSS puro) ── */
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .3; }
+}
+
+/* Estrela pulsante decorativa */
+.star-pulse {
+  display: inline-block;
+  color: var(--red);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Animações com delay para cards — entram ao carregar a página */
+.anim-1 { animation: fadeUp .7s .1s ease both; }
+.anim-2 { animation: fadeUp .7s .2s ease both; }
+.anim-3 { animation: fadeUp .7s .3s ease both; }
+.anim-4 { animation: fadeUp .7s .4s ease both; }
+.anim-5 { animation: fadeUp .7s .5s ease both; }
+.anim-6 { animation: fadeUp .7s .6s ease both; }
+
+/* ── RODAPÉ ── */
+footer {
+  position: relative;
+  z-index: 1;
+  background: var(--dark);
+  border-top: 1px solid #1c1c1c;
+  text-align: center;
+  padding: 2rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: .85rem;
+  letter-spacing: 2px;
+  color: #444;
+  text-transform: uppercase;
+}
+
+footer a {
+  color: var(--red);
+  text-decoration: none;
+  transition: opacity .2s;
+}
+footer a:hover { opacity: .7; }
+
+footer .footer-links { margin-bottom: .8rem; }
+footer .footer-copy  { margin-top: .5rem; }
+
+/* ── RESPONSIVO ── */
+@media (max-width: 768px) {
+  nav { padding: 0 1.2rem; }
+  .nav-links { gap: 1.2rem; }
+  .nav-links a { font-size: .82rem; letter-spacing: 1.5px; }
+
+  .history-grid    { grid-template-columns: 1fr; }
+  .chorao-hero     { grid-template-columns: 1fr; padding-top: 5rem; }
+  .hero-stats      { gap: 1.5rem; }
+
+  section { padding: 3.5rem 1.2rem; }
+  .page-header { padding: 6rem 1.2rem 3rem; }
+}
+
+@media (max-width: 480px) {
+  .hero-title { letter-spacing: 2px; }
+  .members-grid { grid-template-columns: 1fr; }
+}
